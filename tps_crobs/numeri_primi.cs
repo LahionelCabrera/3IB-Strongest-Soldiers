@@ -21,7 +21,7 @@ List<uint> numeri=new List<uint>();
 
 primi.Add(2);
 
-int n=3;
+uint n=3;
 int ind=-1; 
 void factor()
 {
@@ -34,7 +34,7 @@ void factor()
     {
         if(fat < fattori.Count)
         {
-            bool fattore = !(c%fattori[0]);
+            bool fattore = !(c%fattori[0]==0);
             if(fattore)
             {
                 c /= fattori[0];
@@ -65,10 +65,10 @@ void numprimo()
 }
 
 Console.WriteLine("scegliere il numero di Thread");
-
+uint num_t=0;
 gay:
 try{
-    int num_t=uint.Parse(Console.ReadLine());
+    num_t=uint.Parse(Console.ReadLine());
 }
 catch (Exception)
 {
@@ -103,3 +103,9 @@ for(int i=0; i<20; i++){
 
     }
 }
+
+for(int i=0; i<num_t; i++)
+    threads[i].Start();
+
+for(int i=0; i<num_t; i++)
+    threads[i].Join();
